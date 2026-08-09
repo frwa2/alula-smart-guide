@@ -1,5 +1,5 @@
 import React from "react";
-import { Compass, Sparkles, MapPin, Search } from "lucide-react";
+import { Compass, MapPin, Search } from "lucide-react";
 import { Language } from "../types";
 
 interface HeroSectionProps {
@@ -33,7 +33,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         {/* Hero Text Content */}
         <div className="relative z-10 max-w-4xl mx-auto text-center space-y-5">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-amber-200 text-xs sm:text-sm font-semibold tracking-wide">
-            <Sparkles className="w-4 h-4 text-[#C49A6C]" />
             <span>
               {isAr
                 ? "عيش رحلة عبر آلاف السنين من الحضارة"
@@ -54,7 +53,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           {/* Quick Action CTA Buttons */}
           <div className="pt-4 flex flex-wrap items-center justify-center gap-3">
             <button
-              onClick={onExploreClick}
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onExploreClick();
+              }}
               className="px-6 py-3.5 rounded-2xl bg-[#C49A6C] hover:bg-[#B3875B] text-white font-bold text-sm sm:text-base transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5 flex items-center gap-2.5"
             >
               <Compass className="w-5 h-5" />
@@ -62,7 +65,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </button>
 
             <button
-              onClick={onChatClick}
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onChatClick();
+              }}
               className="px-6 py-3.5 rounded-2xl bg-white/15 hover:bg-white/25 text-white border border-white/30 backdrop-blur-md font-bold text-sm sm:text-base transition-all shadow-md hover:-translate-y-0.5 flex items-center gap-2.5"
             >
               <Search className="w-5 h-5 text-amber-300" />

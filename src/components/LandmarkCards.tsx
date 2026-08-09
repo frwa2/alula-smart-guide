@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Landmark, MapPin, Sparkles, Award, ShieldAlert, Clock, AlertTriangle, ExternalLink, Calendar, Lock } from "lucide-react";
+import { Landmark, MapPin, Award, ShieldAlert, Clock, AlertTriangle, ExternalLink, Calendar, Lock } from "lucide-react";
 import { HERITAGE_SITES } from "../data/alulaData";
 import { HeritageSite, Language } from "../types";
 
@@ -177,17 +177,24 @@ export const LandmarkCards: React.FC<LandmarkCardsProps> = ({
               <div className="p-5 pt-0">
                 <div className="pt-3 border-t border-[#E8DFD1] flex items-center justify-between gap-2">
                   <button
-                    onClick={() => setSelectedSite(site)}
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setSelectedSite(site);
+                    }}
                     className="text-xs font-bold text-[#5D4037] hover:text-[#C49A6C] underline decoration-[#C49A6C]/50 underline-offset-4"
                   >
                     {isAr ? "التفاصيل والتذاكر" : "Details & Tickets"}
                   </button>
 
                   <button
-                    onClick={() => onSelectSitePrompt(prompt)}
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onSelectSitePrompt(prompt);
+                    }}
                     className="px-3.5 py-2 rounded-xl bg-[#5D4037] hover:bg-[#4A3F35] text-white font-bold text-xs transition-colors flex items-center gap-1.5 shadow-xs"
                   >
-                    <Sparkles className="w-3.5 h-3.5 text-[#C49A6C]" />
                     <span>{isAr ? "اسأل عنه" : "Ask Guide"}</span>
                   </button>
                 </div>
@@ -343,21 +350,26 @@ export const LandmarkCards: React.FC<LandmarkCardsProps> = ({
               {/* Modal Actions */}
               <div className="pt-4 border-t border-[#E8DFD1] flex items-center justify-between gap-3">
                 <button
-                  onClick={() => setSelectedSite(null)}
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setSelectedSite(null);
+                  }}
                   className="px-4 py-2 rounded-xl bg-[#F3EDE4] hover:bg-[#EBDDCB] text-[#5D4037] text-xs font-semibold"
                 >
                   {isAr ? "إغلاق" : "Close"}
                 </button>
 
                 <button
-                  onClick={() => {
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
                     const prompt = isAr ? selectedSite.quickPromptAr : selectedSite.quickPromptEn;
                     setSelectedSite(null);
                     onSelectSitePrompt(prompt);
                   }}
                   className="px-4 py-2.5 rounded-xl bg-[#5D4037] hover:bg-[#4A3F35] text-white text-xs font-bold flex items-center gap-2 shadow-xs"
                 >
-                  <Sparkles className="w-4 h-4 text-[#C49A6C]" />
                   <span>{isAr ? "استفسر من الدليل الذكي" : "Ask Smart Guide"}</span>
                 </button>
               </div>

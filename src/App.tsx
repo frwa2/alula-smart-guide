@@ -14,7 +14,6 @@ import { Language, Message } from "./types";
 import {
   Send,
   Trash2,
-  Sparkles,
   RefreshCw,
   ShieldCheck,
   Search,
@@ -32,6 +31,7 @@ export default function App() {
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const chatSectionRef = useRef<HTMLDivElement>(null);
+  const chatInputRef = useRef<HTMLInputElement>(null);
   const isAr = language === "ar";
 
   // Handle RTL & LTR HTML element attributes when language changes
@@ -46,7 +46,7 @@ export default function App() {
 
 أنا مرشدك التفاعلي الذكي والموثق للتعرف على **محافظة العُلا** وموقع **الحِجر (مدائن صالح)** المدرج في اليونسكو، ومواقع **دادان** و**جبل عكمة** و**البلدة القديمة**.
 
-✨ **كيف يمكنني مساعدتك؟**
+**كيف يمكنني مساعدتك؟**
 - إجابات موثوقة ومثبتة تاريخياً وجغرافياً (مع الالتزام بعدم اختلاق الحقائق).
 - البحث المباشر في **الهيئة الملكية لمحافظة العُلا (RCU)** ومصادر **اليونسكو**.
 - إرشادات التذاكر وأوقات الزيارة وآداب التصوير والحفاظ على الآثار.
@@ -57,7 +57,7 @@ export default function App() {
 
 I am your verified AI tourist guide to exploring **AlUla Governorate**, **Hegra (Madain Salih)** UNESCO site, **Dadan**, **Jabal Ikmah**, and **AlUla Old Town**.
 
-✨ **How can I assist your journey?**
+**How can I assist your journey?**
 - Verified historical & factual information.
 - Live search grounding with the **Royal Commission for AlUla (RCU)** & **UNESCO**.
 - Ticket booking rules, visiting hours, and heritage protection guidelines.
@@ -84,6 +84,9 @@ I am your verified AI tourist guide to exploring **AlUla Governorate**, **Hegra 
 
   const scrollToChat = () => {
     chatSectionRef.current?.scrollIntoView({ behavior: "smooth" });
+    setTimeout(() => {
+      chatInputRef.current?.focus();
+    }, 200);
   };
 
   const scrollToLandmarks = () => {
@@ -93,7 +96,13 @@ I am your verified AI tourist guide to exploring **AlUla Governorate**, **Hegra 
 
   const handleSendMessage = async (textToSend?: string) => {
     const query = (textToSend || inputQuery).trim();
-    if (!query || isLoading) return;
+    if (!query) return;
+
+    if (isLoading) {
+      setInputQuery(query);
+      scrollToChat();
+      return;
+    }
 
     const userMsgId = Date.now().toString();
     const userMessage: Message = {
@@ -107,8 +116,9 @@ I am your verified AI tourist guide to exploring **AlUla Governorate**, **Hegra 
     };
 
     setMessages((prev) => [...prev, userMessage]);
-    if (!textToSend) setInputQuery("");
+    setInputQuery("");
     setIsLoading(true);
+    scrollToChat();
 
     try {
       // Build history excluding welcome message
@@ -176,7 +186,7 @@ I am your verified AI tourist guide to exploring **AlUla Governorate**, **Hegra 
 
 أنا مرشدك التفاعلي الذكي والموثق للتعرف على **محافظة العُلا** وموقع **الحِجر (مدائن صالح)** المدرج في اليونسكو، ومواقع **دادان** و**جبل عكمة** و**البلدة القديمة**.
 
-✨ **كيف يمكنني مساعدتك؟**
+**كيف يمكنني مساعدتك؟**
 - إجابات موثوقة ومثبتة تاريخياً وجغرافياً.
 - البحث المباشر في **الهيئة الملكية لمحافظة العُلا (RCU)** ومصادر **اليونسكو**.
 - إرشادات التذاكر وأوقات الزيارة وآداب التصوير والحفاظ على الآثار.
@@ -187,7 +197,7 @@ I am your verified AI tourist guide to exploring **AlUla Governorate**, **Hegra 
 
 I am your verified AI tourist guide to exploring **AlUla Governorate**, **Hegra (Madain Salih)** UNESCO site, **Dadan**, **Jabal Ikmah**, and **AlUla Old Town**.
 
-✨ **How can I assist your journey?**
+**How can I assist your journey?**
 - Verified historical & factual information.
 - Live search grounding with the **Royal Commission for AlUla (RCU)** & **UNESCO**.
 - Ticket booking rules, visiting hours, and heritage protection guidelines.
@@ -274,7 +284,6 @@ I am your verified AI tourist guide to exploring **AlUla Governorate**, **Hegra 
           {/* Section 8: Proactive AI Interest Chips */}
           <div className="bg-[#FAF7F2] p-4 rounded-2xl border border-[#E8DFD1] space-y-2.5">
             <div className="flex items-center gap-2 text-xs font-bold text-[#5D4037]">
-              <Sparkles className="w-4 h-4 text-[#C49A6C]" />
               <span>
                 {isAr
                   ? "وش يهمك أكثر في رحلتك؟ (اقتراحات استباقية):"
@@ -311,6 +320,7 @@ I am your verified AI tourist guide to exploring **AlUla Governorate**, **Hegra 
               ].map((chip, idx) => (
                 <button
                   key={idx}
+                  type="button"
                   onClick={() => handleSendMessage(isAr ? chip.queryAr : chip.queryEn)}
                   className="px-3.5 py-1.5 rounded-xl bg-white hover:bg-[#F3EDE4] text-[#5D4037] hover:text-[#C49A6C] text-xs font-semibold border border-[#E8DFD1] hover:border-[#C49A6C] transition-all shadow-2xs"
                 >
@@ -368,6 +378,7 @@ I am your verified AI tourist guide to exploring **AlUla Governorate**, **Hegra 
             className="bg-white rounded-2xl p-2 border-2 border-[#E8DFD1] focus-within:border-[#C49A6C] shadow-sm flex items-center gap-2 transition-colors"
           >
             <input
+              ref={chatInputRef}
               type="text"
               value={inputQuery}
               onChange={(e) => setInputQuery(e.target.value)}

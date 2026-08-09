@@ -1,5 +1,5 @@
 import React from "react";
-import { HelpCircle, MessageSquarePlus, Sparkles } from "lucide-react";
+import { HelpCircle, MessageSquarePlus } from "lucide-react";
 import { SAMPLE_QUESTIONS_AR, SAMPLE_QUESTIONS_EN } from "../data/alulaData";
 import { Language } from "../types";
 
@@ -30,7 +30,11 @@ export const SampleQuestions: React.FC<SampleQuestionsProps> = ({
         {questions.map((item, idx) => (
           <button
             key={idx}
-            onClick={() => onSelectQuestion(item.query)}
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              onSelectQuestion(item.query);
+            }}
             className="group text-start p-3.5 rounded-xl bg-white hover:bg-[#FDF9F3] border border-[#E8DFD1] hover:border-[#C49A6C] transition-all duration-200 shadow-xs hover:shadow-md flex flex-col justify-between"
           >
             <div>
@@ -45,7 +49,6 @@ export const SampleQuestions: React.FC<SampleQuestionsProps> = ({
               </p>
             </div>
             <div className="mt-2.5 pt-2 border-t border-[#E8DFD1]/60 flex items-center gap-1 text-[11px] font-medium text-[#C49A6C]">
-              <Sparkles className="w-3 h-3 text-[#C49A6C]" />
               <span>{isAr ? "اسأل الدليل الآن" : "Ask the guide now"}</span>
             </div>
           </button>

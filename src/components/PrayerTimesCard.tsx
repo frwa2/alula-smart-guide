@@ -8,7 +8,6 @@ import {
   CloudSun,
   RefreshCw,
   MapPin,
-  Sparkles,
   CheckCircle2,
   Bell,
 } from "lucide-react";
@@ -311,7 +310,6 @@ export const PrayerTimesCard: React.FC<PrayerTimesCardProps> = ({ language }) =>
                 {/* Next Badge */}
                 {isNext && (
                   <span className="absolute -top-2.5 px-2 py-0.5 rounded-full bg-[#C49A6C] text-white text-[10px] font-black shadow-xs tracking-tight flex items-center gap-1">
-                    <Sparkles className="w-2.5 h-2.5" />
                     {isAr ? "الصلاة القادمة" : "Next Prayer"}
                   </span>
                 )}

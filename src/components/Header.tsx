@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Globe, Info, ShieldCheck, Sparkles, MapPin } from "lucide-react";
+import { Globe, Info, ShieldCheck, MapPin } from "lucide-react";
 import { AlulaLogo } from "./AlulaLogo";
 import { Language } from "../types";
 
@@ -71,7 +71,6 @@ export const Header: React.FC<HeaderProps> = ({
                     : "bg-white/20 text-amber-200 border-white/30 backdrop-blur-xs"
                 }`}
               >
-                <Sparkles className="w-3 h-3 text-[#C49A6C]" />
                 {isAr ? "دليل ذكي" : "AI Smart"}
               </span>
             </div>

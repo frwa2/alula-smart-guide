@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Compass, Sparkles, ExternalLink, Utensils, ShoppingBag, Landmark, Calendar, MapPin, ChevronLeft, ChevronRight, X } from "lucide-react";
+import { Compass, ExternalLink, Utensils, ShoppingBag, Landmark, Calendar, MapPin, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { Language } from "../types";
 
 interface DiscoverAlulaProps {
@@ -299,7 +299,6 @@ export const DiscoverAlula: React.FC<DiscoverAlulaProps> = ({ language }) => {
         </div>
 
         <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#F3EDE4] text-[#C49A6C] border border-[#E8DFD1] self-start sm:self-auto">
-          <Sparkles className="w-3.5 h-3.5 text-[#C49A6C]" />
           {isAr ? "دليل Experience AlUla الرسمي" : "Official Experience AlUla"}
         </span>
       </div>
