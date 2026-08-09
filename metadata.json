@@ -1,0 +1,6 @@
+{
+  "name": "دليلك للعلا | Your Guide to AlUla",
+  "description": "دليل سياحي ذكي متخصص لمحافظة العُلا والمواقع التراثية (الحِجر، دادان، جبل عكمة، البلدة القديمة) مدعوم بـ Gemini والبحث المباشر في المصادر الرسمية.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
